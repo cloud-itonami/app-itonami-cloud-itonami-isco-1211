@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-121-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco1211",
+  "ontologySha256": "7c91e9ed1efe5d6598794de2666c469295965226b3e11288fbd02494084d6879",
+  "ontologyMetadataSha256": "45832008b39acbbb3c017aae3f8fa4f884658b6094446f27a341891144e3961d",
+  "sdkTreeSha256": "46b006f80eb9acc09241a03154820c373b2e428b00c25fcb4a07cb28ef2194f5",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "320de95c238eb8032e903100f7d90cd4d7691e38f5418d62e3e0eb026effe618"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3c7508f0da9babf3ab9bb960a140251a6f469e737f8aebe4690987f2f39ed4f2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "87cd4c817fddd50daa5c2c17c382043c6d162a4fed6acec97cb4743947e1d8a5"
+    },
+    {
+      "path": "sdk/ontology/actions/fileReallocationProposal.ts",
+      "sha256": "56d61820ed6e1aa1e3d778efdf62810cad65a028e4ed410a22e534e26ed4c0dc"
+    },
+    {
+      "path": "sdk/ontology/actions/recomputeBudgetBalance.ts",
+      "sha256": "d225f1266bc7a1f8066bcd35e11834cb8abd8731893b491b02ec314e96c2e425"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "9c37507288de908ab0afe4215a438372c0c740aa6de6ac9bca1b9ec81c73608f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerExpenditureSpend.ts",
+      "sha256": "12ab975ff0afcc111896adf064ce6440adeffa8035bdac638606e2447a057278"
+    },
+    {
+      "path": "sdk/ontology/actions/submitExpenditureProposal.ts",
+      "sha256": "e6546576f4dd0d35d4d5ed26d5952125d4ee12ddc9aada56e8c8295cf0a7cf86"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "396b32420b4c2fc85512332c04172b780d8d3a3c555ac9f1c8c76c6794e1caa8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d9b6202b7f769b760023e5e88736175c8b314e9d3c768dd7aed5dd16fcadf28e"
+    },
+    {
+      "path": "sdk/ontology/objects/BudgetCeiling.ts",
+      "sha256": "0dbcdf06793d2bb7492ab66676eb25dd71c18fb2f69749178686627907c261b4"
+    },
+    {
+      "path": "sdk/ontology/objects/ExpenditureProposal.ts",
+      "sha256": "05ddaf5a0eaac3c7db4ee61217c8276387e76a9a1602a9b4de13665ee15b3ba1"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "a746d5b502c1ef77a84fae0dbdd7cbc5660be58f5fe4ca6db75135566fe7d3e8"
+    },
+    {
+      "path": "sdk/ontology/objects/LedgerSpend.ts",
+      "sha256": "ff2a475b7e8f5096855bbfd8a97e3d432d75bc5f365ac7bd59253cf6c6bb35c7"
+    },
+    {
+      "path": "sdk/ontology/objects/ReallocationProposal.ts",
+      "sha256": "ae534e028547ecba6ec4d24bea1b6655800fdd91140f013d528083e92b9ebcdc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
