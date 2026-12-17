@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LedgerSpend } from './LedgerSpend.js';
-import type { ExpenditureProposal } from './ExpenditureProposal.js';
-import type { ReallocationProposal } from './ReallocationProposal.js';
+import type { Isco1211ConceptNode } from './Isco1211ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BudgetCeiling {
+export namespace Isco1211CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastRecomputedAt'
-    | 'lineAmount'
-    | 'lineName'
-    | 'remainingBalance'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reallocationProposals: ReallocationProposal.ObjectSet;
-    readonly spends: LedgerSpend.ObjectSet;
-    readonly targetCeiling: $SingleLinkAccessor<ExpenditureProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1211ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace BudgetCeiling {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace BudgetCeiling {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRecomputedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRecomputedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineAmount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineAmount: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RemainingBalance'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly remainingBalance: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace BudgetCeiling {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BudgetCeiling, BudgetCeiling.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1211CrosswalkEdge, Isco1211CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BudgetCeiling.Props = keyof BudgetCeiling.Props,
-  > = $Osdk.Instance<BudgetCeiling, OPTIONS, K>;
+    K extends keyof Isco1211CrosswalkEdge.Props = keyof Isco1211CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1211CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BudgetCeiling.Props = keyof BudgetCeiling.Props,
+    K extends keyof Isco1211CrosswalkEdge.Props = keyof Isco1211CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BudgetCeiling extends $ObjectTypeDefinition {
+export interface Isco1211CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BudgetCeiling';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1211CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BudgetCeiling.ObjectSet;
-    props: BudgetCeiling.Props;
-    linksType: BudgetCeiling.Links;
-    strictProps: BudgetCeiling.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BudgetCeiling';
-    description: 'A ledger-derived budget ceiling for a community finance line; the remaining balance is recomputed as line amount minus the sum of all registered spends.';
-    displayName: 'Budget Ceiling';
+    objectSet: Isco1211CrosswalkEdge.ObjectSet;
+    props: Isco1211CrosswalkEdge.Props;
+    linksType: Isco1211CrosswalkEdge.Links;
+    strictProps: Isco1211CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1211CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1211 concepts to external registries.';
+    displayName: 'ISCO-1211 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface BudgetCeiling extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reallocationProposals: $ObjectMetadata.Link<ReallocationProposal, true>;
-      spends: $ObjectMetadata.Link<LedgerSpend, true>;
-      targetCeiling: $ObjectMetadata.Link<ExpenditureProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco1211ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface BudgetCeiling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface BudgetCeiling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRecomputedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRecomputedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineAmount'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'TargetConceptCode'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RemainingBalance'
+       *   display name: 'TargetSchemeCode'
        */
-      remainingBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface BudgetCeiling extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BudgetCeiling';
+    rid: 'ri.Isco1211CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BudgetCeiling = {
+export const Isco1211CrosswalkEdge = {
   type: 'object',
-  apiName: 'BudgetCeiling',
+  apiName: 'Isco1211CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BudgetCeiling',
+    rid: 'ri.Isco1211CrosswalkEdge',
   },
-} satisfies BudgetCeiling & { internalDoNotUseMetadata: { rid: string } } as BudgetCeiling;
+} satisfies Isco1211CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1211CrosswalkEdge;
